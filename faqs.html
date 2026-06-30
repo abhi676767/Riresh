@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Frequently Asked Questions | Booking Policies & Trip Advice</title>
+    <meta name="description" content="Get answers to your detailed travel planning questions. Read about international tour cancellation timelines, custom itinerary changes, visa arrangements, and mandatory travel insurance.">
+    <meta name="keywords" content="how to cancel international tour bookings, what is included in all inclusive packages, do travel agencies help with tourist visas, how to customize travel itineraries, travel insurance requirements for holidays">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .faq-section-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            overflow: hidden;
+        }
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            cursor: pointer;
+            padding: 20px;
+            background: #f8fafc;
+            border: none;
+            outline: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #334155;
+            transition: background 0.2s ease;
+        }
+        .faq-question:hover {
+            background: #f1f5f9;
+        }
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: #64748b;
+            transition: transform 0.2s ease;
+        }
+        .faq-item.active .faq-question::after {
+            content: '−';
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            background: #ffffff;
+            padding: 0 20px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px; /* Adjust if content is very long */
+            padding: 20px;
+        }
+        .faq-answer p {
+            margin: 0;
+            color: #475569;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo"><h1>Wander<span>lust</span></h1></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="faqs.html" class="active">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="faq-section-container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Find fast answers to deep queries about bookings, updates, documentation, policies, and customization options.</p>
+        
+        <div class="faq-container">
+            
+            <div class="faq-item">
+                <button class="faq-question">How to cancel international tour bookings and get a refund?</button>
+                <div class="faq-answer">
+                    <p>To request a cancellation, log into your client dashboard or notify your dedicated agent. Full 100% refunds are granted for cancellations completed at least 30 calendar days prior to your departure date. Cancellations processed between 14 to 29 days out attract a 50% cancellation penalty, while requests made under 14 days are non-refundable due to strictly non-recoverable accommodation block bookings.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">What is included in all inclusive travel packages exactly?</button>
+                <div class="faq-answer">
+                    <p>Our comprehensive all-inclusive packages systematically bundle round-trip economy or business class flights, premium selected boutique accommodations, daily breakfasts, private or semi-private airport ground transfers, and scheduled landmark entry tickets. Optional items like dinners, optional specialty excursions, and tips can be layered onto the invoice during consultation phases.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Do travel agencies help with tourist visas and embassy paperwork?</button>
+                <div class="faq-answer">
+                    <p>Yes, our visa processing cell offers end-to-end guidance. We supply verified booking confirmations, official hotel vouchers, and curated itinerary outlines required by foreign consulates. We also walk you through filling application forms and assist in booking rapid embassy interview appointments, though approval choices rest with respective authorities.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">How to customize travel itineraries for specific groups or events?</button>
+                <div class="faq-answer">
+                    <p>Tailoring a tour is straightforward. During your initial inquiry or phone consult, list your target points of interest, preferred pace, and group size. Our regional specialists will then design a bespoke schedule, matching customized routing with flexible activity slots optimized for your group's dynamic.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                
+                // Toggle active class on the clicked item
+                faqItem.classList.toggle('active');
+                
+                // Closes other open FAQ items for a clean accordion effect
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
